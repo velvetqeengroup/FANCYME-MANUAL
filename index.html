@@ -1,0 +1,786 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guía Fancy Me - Velvet Queen Agency</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Poppins:wght@300;400;600;700;800&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --gold: #FFD700;
+            --gold-light: #FFED4E;
+            --gold-dark: #B8860B;
+            --purple: #9370DB;
+            --purple-dark: #6A4C93;
+            --purple-darker: #3D1F5C;
+            --bg-dark: #1a0033;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #0a0015;
+            color: #fff;
+            overflow-x: hidden;
+            cursor: none;
+        }
+
+        /* ANIMATED GRADIENT BACKGROUND */
+        .animated-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, 
+                var(--bg-dark) 0%, 
+                var(--purple-darker) 25%,
+                var(--purple-dark) 50%,
+                var(--purple-darker) 75%,
+                var(--bg-dark) 100%);
+            background-size: 400% 400%;
+            animation: gradientShift 15s ease infinite;
+            z-index: 0;
+        }
+
+        @keyframes gradientShift {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        /* GLITTER CURSOR TRAIL */
+        .cursor-dot {
+            position: fixed;
+            width: 20px;
+            height: 20px;
+            background: radial-gradient(circle, var(--gold) 0%, transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 9999;
+            mix-blend-mode: screen;
+            animation: cursorPulse 1s infinite;
+        }
+
+        @keyframes cursorPulse {
+            0%, 100% { transform: scale(1); opacity: 0.8; }
+            50% { transform: scale(1.5); opacity: 1; }
+        }
+
+        .glitter-trail {
+            position: fixed;
+            width: 8px;
+            height: 8px;
+            background: var(--gold);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 9998;
+            box-shadow: 0 0 10px var(--gold), 0 0 20px var(--gold);
+            animation: glitterFade 1s forwards;
+        }
+
+        @keyframes glitterFade {
+            0% { opacity: 1; transform: scale(1) rotate(0deg); }
+            100% { opacity: 0; transform: scale(0) rotate(360deg); }
+        }
+
+        /* FLOATING GOLD PARTICLES */
+        .particles-container {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+            overflow: hidden;
+        }
+
+        .particle {
+            position: absolute;
+            width: 6px;
+            height: 6px;
+            background: var(--gold);
+            border-radius: 50%;
+            box-shadow: 0 0 15px var(--gold), 0 0 30px var(--gold-light);
+            animation: floatParticle 8s infinite;
+            opacity: 0;
+        }
+
+        @keyframes floatParticle {
+            0% { 
+                transform: translateY(100vh) translateX(0) rotate(0deg) scale(0);
+                opacity: 0;
+            }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { 
+                transform: translateY(-100vh) translateX(100px) rotate(360deg) scale(1.5);
+                opacity: 0;
+            }
+        }
+
+        /* SHIMMER EFFECT */
+        .shimmer {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .shimmer::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(
+                45deg,
+                transparent 30%,
+                rgba(255, 215, 0, 0.3) 50%,
+                transparent 70%
+            );
+            transform: rotate(45deg);
+            animation: shimmerSlide 3s infinite;
+        }
+
+        @keyframes shimmerSlide {
+            0% { transform: translateX(-100%) rotate(45deg); }
+            100% { transform: translateX(100%) rotate(45deg); }
+        }
+
+        /* MAIN CONTAINER */
+        .main-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 60px 20px;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* HEADER */
+        .header {
+            text-align: center;
+            margin-bottom: 80px;
+            animation: fadeInDown 1s ease;
+        }
+
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .crown {
+            font-size: 6em;
+            margin-bottom: 20px;
+            animation: float 3s ease-in-out infinite;
+            filter: drop-shadow(0 0 40px var(--gold));
+            display: inline-block;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(-5deg); }
+            50% { transform: translateY(-30px) rotate(5deg); }
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 4em;
+            font-weight: 900;
+            background: linear-gradient(45deg, var(--gold) 0%, var(--gold-light) 50%, var(--gold) 100%);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 20px;
+            animation: goldShine 3s linear infinite;
+            text-shadow: 0 0 60px rgba(255, 215, 0, 0.5);
+        }
+
+        @keyframes goldShine {
+            to { background-position: 200% center; }
+        }
+
+        .subtitle {
+            font-size: 1.5em;
+            color: var(--purple);
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            font-weight: 300;
+        }
+
+        /* HERO SECTION */
+        .hero-section {
+            background: linear-gradient(145deg, rgba(147, 112, 219, 0.2), rgba(61, 31, 92, 0.4));
+            border: 3px solid;
+            border-image: linear-gradient(45deg, var(--gold), var(--purple), var(--gold)) 1;
+            border-radius: 30px;
+            padding: 60px;
+            margin-bottom: 60px;
+            text-align: center;
+            position: relative;
+            animation: fadeIn 1.2s ease;
+            box-shadow: 0 20px 80px rgba(255, 215, 0, 0.3),
+                        inset 0 0 60px rgba(147, 112, 219, 0.2);
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.95); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        .hero-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 3em;
+            background: linear-gradient(45deg, var(--gold), var(--gold-light), var(--gold));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 30px;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.02); }
+        }
+
+        .hero-text {
+            font-size: 1.3em;
+            line-height: 2;
+            color: #e6e6e6;
+            margin-bottom: 20px;
+        }
+
+        .hero-stats {
+            display: flex;
+            justify-content: center;
+            gap: 50px;
+            margin-top: 40px;
+            flex-wrap: wrap;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 3em;
+            font-weight: 900;
+            color: var(--gold);
+            text-shadow: 0 0 30px var(--gold);
+        }
+
+        .stat-label {
+            font-size: 1.1em;
+            color: #d4d4d4;
+        }
+
+        /* SECTION TITLE */
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 3em;
+            text-align: center;
+            background: linear-gradient(45deg, var(--gold), var(--purple), var(--gold));
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin: 80px 0 50px;
+            animation: goldShine 4s linear infinite;
+            position: relative;
+        }
+
+        .section-title::before,
+        .section-title::after {
+            content: '✨';
+            position: absolute;
+            font-size: 0.5em;
+            animation: sparkleRotate 3s infinite;
+        }
+
+        .section-title::before {
+            left: 10%;
+        }
+
+        .section-title::after {
+            right: 10%;
+            animation-delay: 1.5s;
+        }
+
+        @keyframes sparkleRotate {
+            0%, 100% { transform: rotate(0deg) scale(1); opacity: 0.6; }
+            50% { transform: rotate(180deg) scale(1.5); opacity: 1; }
+        }
+
+        /* FEATURE CARDS */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 40px;
+            margin-bottom: 60px;
+        }
+
+        .feature-card {
+            background: linear-gradient(145deg, rgba(147, 112, 219, 0.15), rgba(61, 31, 92, 0.3));
+            border: 2px solid rgba(255, 215, 0, 0.3);
+            border-radius: 25px;
+            padding: 45px;
+            transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            overflow: hidden;
+            animation: fadeInUp 0.8s ease both;
+        }
+
+        .feature-card:nth-child(1) { animation-delay: 0.1s; }
+        .feature-card:nth-child(2) { animation-delay: 0.2s; }
+        .feature-card:nth-child(3) { animation-delay: 0.3s; }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255, 215, 0, 0.15) 0%, transparent 70%);
+            opacity: 0;
+            transition: opacity 0.5s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-15px) scale(1.02);
+            border-color: var(--gold);
+            box-shadow: 0 30px 80px rgba(255, 215, 0, 0.4),
+                        0 0 60px rgba(147, 112, 219, 0.3);
+        }
+
+        .feature-card:hover::before {
+            opacity: 1;
+        }
+
+        .feature-icon {
+            font-size: 4em;
+            margin-bottom: 25px;
+            display: block;
+            filter: drop-shadow(0 5px 20px var(--gold));
+            animation: iconBounce 2s infinite;
+        }
+
+        @keyframes iconBounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .feature-card h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2em;
+            color: var(--gold);
+            margin-bottom: 20px;
+        }
+
+        .feature-card p {
+            color: #d4d4d4;
+            font-size: 1.1em;
+            line-height: 1.8;
+        }
+
+        .feature-card ul {
+            list-style: none;
+            margin-top: 20px;
+        }
+
+        .feature-card li {
+            padding: 12px 0;
+            border-bottom: 1px solid rgba(255, 215, 0, 0.2);
+            color: #e6e6e6;
+            transition: all 0.3s;
+        }
+
+        .feature-card li:hover {
+            padding-left: 15px;
+            color: var(--gold);
+            border-color: var(--gold);
+        }
+
+        .feature-card li::before {
+            content: '💎 ';
+            margin-right: 10px;
+        }
+
+        /* WARNING BOX */
+        .warning-box {
+            background: linear-gradient(145deg, rgba(255, 69, 58, 0.2), rgba(139, 0, 0, 0.3));
+            border: 3px solid #ff453a;
+            border-radius: 20px;
+            padding: 40px;
+            margin: 40px 0;
+            position: relative;
+            animation: warningPulse 2s infinite;
+        }
+
+        @keyframes warningPulse {
+            0%, 100% { box-shadow: 0 0 20px rgba(255, 69, 58, 0.3); }
+            50% { box-shadow: 0 0 40px rgba(255, 69, 58, 0.6); }
+        }
+
+        .warning-box h3 {
+            color: #ff453a;
+            font-size: 2em;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .warning-box ul {
+            list-style: none;
+        }
+
+        .warning-box li {
+            padding: 15px;
+            margin: 10px 0;
+            background: rgba(0, 0, 0, 0.3);
+            border-left: 4px solid #ff453a;
+            border-radius: 8px;
+        }
+
+        .warning-box li::before {
+            content: '⚠️ ';
+            margin-right: 10px;
+        }
+
+        /* SUCCESS BOX */
+        .success-box {
+            background: linear-gradient(145deg, rgba(52, 199, 89, 0.2), rgba(0, 100, 0, 0.3));
+            border: 3px solid #34c759;
+            border-radius: 20px;
+            padding: 40px;
+            margin: 40px 0;
+        }
+
+        .success-box h3 {
+            color: #34c759;
+            font-size: 2em;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .success-box ul {
+            list-style: none;
+        }
+
+        .success-box li {
+            padding: 15px;
+            margin: 10px 0;
+            background: rgba(0, 0, 0, 0.3);
+            border-left: 4px solid #34c759;
+            border-radius: 8px;
+        }
+
+        .success-box li::before {
+            content: '✅ ';
+            margin-right: 10px;
+        }
+
+        /* INFO BOX */
+        .info-box {
+            background: linear-gradient(145deg, rgba(255, 215, 0, 0.15), rgba(147, 112, 219, 0.2));
+            border: 3px solid var(--gold);
+            border-radius: 20px;
+            padding: 40px;
+            margin: 40px 0;
+            text-align: center;
+        }
+
+        .info-box h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5em;
+            color: var(--gold);
+            margin-bottom: 20px;
+        }
+
+        .info-box p {
+            font-size: 1.2em;
+            line-height: 1.8;
+            color: #e6e6e6;
+        }
+
+        /* FOOTER */
+        .footer {
+            text-align: center;
+            padding: 60px 20px;
+            margin-top: 100px;
+            border-top: 2px solid rgba(255, 215, 0, 0.3);
+        }
+
+        .footer-logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5em;
+            background: linear-gradient(45deg, var(--gold), var(--gold-light));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 15px;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            .logo {
+                font-size: 2.5em;
+            }
+
+            .hero-section {
+                padding: 40px 20px;
+            }
+
+            .hero-title {
+                font-size: 2em;
+            }
+
+            .section-title {
+                font-size: 2em;
+            }
+
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-stats {
+                flex-direction: column;
+                gap: 30px;
+            }
+        }
+
+        /* SPARKLE BURST EFFECT */
+        .sparkle-burst {
+            position: fixed;
+            pointer-events: none;
+            z-index: 9997;
+        }
+
+        .sparkle-burst span {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: var(--gold);
+            border-radius: 50%;
+            animation: burstOut 0.8s ease-out forwards;
+        }
+
+        @keyframes burstOut {
+            0% {
+                transform: translate(0, 0) scale(1);
+                opacity: 1;
+            }
+            100% {
+                transform: translate(var(--tx), var(--ty)) scale(0);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Animated Background -->
+    <div class="animated-bg"></div>
+
+    <!-- Floating Particles -->
+    <div class="particles-container" id="particlesContainer"></div>
+
+    <!-- Custom Cursor -->
+    <div class="cursor-dot" id="cursorDot"></div>
+
+    <!-- Main Container -->
+    <div class="main-container">
+        
+        <!-- Header -->
+        <header class="header shimmer">
+            <div class="crown">👑</div>
+            <h1 class="logo">VELVET QUEEN AGENCY</h1>
+            <p class="subtitle">Guía Completa Fancy Me App</p>
+        </header>
+
+        <!-- Hero Section -->
+        <section class="hero-section shimmer">
+            <h2 class="hero-title">🌟 ¿Qué es Fancy Me? 🌟</h2>
+            <p class="hero-text">
+                <strong>Fancy Me</strong> es una aplicación global con más de <strong style="color: var(--gold);">50 millones de descargas</strong>, 
+                disponible 24/7, que te permite generar ingresos mediante llamadas de voz, videollamadas, transmisiones en vivo y regalos virtuales.
+            </p>
+            <p class="hero-text">
+                💬 Incluye traductor en múltiples idiomas, permitiendo interactuar sin barreras con usuarios de todo el mundo.
+            </p>
+            <div class="hero-stats">
+                <div class="stat-item">
+                    <div class="stat-number">50M+</div>
+                    <div class="stat-label">Descargas</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">24/7</div>
+                    <div class="stat-label">Disponible</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">∞</div>
+                    <div class="stat-label">Oportunidades</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Horarios y Pagos -->
+        <section>
+            <h2 class="section-title">🕒 Horarios y Pagos</h2>
+            <div class="info-box shimmer">
+                <h3>💰 Sistema de Pagos</h3>
+                <p><strong>Corte:</strong> Domingo 11:00 a.m. (hora Colombia)</p>
+                <p><strong>Pago:</strong> Semana vencida, directo a tu cuenta bancaria</p>
+                <p><strong>Puntos 1v1:</strong> Mínimo 15.000 puntos</p>
+            </div>
+        </section>
+
+        <!-- Funciones Destacadas -->
+        <section>
+            <h2 class="section-title">📲 Funciones Destacadas</h2>
+            <div class="features-grid">
+                <div class="feature-card shimmer">
+                    <span class="feature-icon">📞</span>
+                    <h3>Llamadas 1v1</h3>
+                    <p>Gana entre <strong style="color: var(--gold);">50 a 200 puntos/minuto</strong> según tu nivel.</p>
+                    <ul>
+                        <li>Primer minuto: prohibido contenido explícito</li>
+                        <li>Sé social y crea vínculos con tus usuarios</li>
+                        <li>Construye relaciones de largo plazo</li>
+                        <li>Mantén una actitud profesional y amigable</li>
+                    </ul>
+                </div>
+
+                <div class="feature-card shimmer">
+                    <span class="feature-icon">🎇</span>
+                    <h3>Super Mode</h3>
+                    <p>Modo especial de llamadas con mayores ganancias.</p>
+                    <ul>
+                        <li>Menos de 50 segundos: 0 puntos</li>
+                        <li>50s-60s: 10 puntos</li>
+                        <li>Más de 60s: 100 puntos/min (llamada privada)</li>
+                        <li>Mostrará "supermode" al entrar</li>
+                    </ul>
+                    <div class="warning-box" style="margin-top: 20px; animation: none;">
+                        <p style="margin: 0; color: #ff453a;"><strong>⚠️ IMPORTANTE:</strong> En el primer minuto de supermode NO se permite ningún gesto pornográfico. Caso contrario: multa de 3000 puntos.</p>
+                    </div>
+                </div>
+
+                <div class="feature-card shimmer">
+                    <span class="feature-icon">📺</span>
+                    <h3>Live Público</h3>
+                    <p>Primer tipo de transmisión al abrir tu cuenta.</p>
+                    <ul>
+                        <li>Prohibido: actos sexuales, eróticos, contenido sugestivo</li>
+                        <li>Recomendado: maquillaje, cocina, baile, canto, dinámicas</li>
+                        <li>Puedes hacer PK para más animación</li>
+                        <li>Revisa los regalos de eventos actuales</li>
+                    </ul>
+                    <div class="warning-box" style="margin-top: 20px; animation: none;">
+                        <p style="margin: 0; color: #ff453a;"><strong>⚠️ MULTA:</strong> Contenido pornográfico: 1000-3000 puntos hasta bloqueo de cuenta.</p>
+                    </div>
+                </div>
+
+                <div class="feature-card shimmer">
+                    <span class="feature-icon">🔒</span>
+                    <h3>Live Privado</h3>
+                    <p>Se desbloquea tras cumplir objetivos y enviar video de presentación de 30 seg.</p>
+                    <ul>
+                        <li>Usuarios pagan ticket de entrada</li>
+                        <li>Primer minuto: evitar actos explícitos</li>
+                        <li>Nunca inicies el show, espera que lo pidan</li>
+                        <li>Incluye regalos, privados, tickets y eventos</li>
+                    </ul>
+                    <div class="info-box" style="margin-top: 20px;">
+                        <p style="margin: 0; font-size: 1em;"><strong>💡 Requisitos:</strong> 12k puntos en videollamada o 8k en live en una semana.</p>
+                    </div>
+                </div>
+
+                <div class="feature-card shimmer">
+                    <span class="feature-icon">💎</span>
+                    <h3>Sistema de Diamantes</h3>
+                    <p>Conversión de regalos a puntos.</p>
+                    <ul>
+                        <li>1000 diamantes = 500 puntos (regalos normales)</li>
+                        <li>1000 diamantes = 100 puntos (regalos de suerte)</li>
+                        <li>Si recibes muchos diamantes pero pocos puntos, son regalos de suerte</li>
+                    </ul>
+                </div>
+
+                <div class="feature-card shimmer">
+                    <span class="feature-icon">🎁</span>
+                    <h3>Tareas Diarias</h3>
+                    <p>Completa tareas para obtener recompensas adicionales.</p>
+                    <ul>
+                        <li>Hora válida: live de más de 30 min</li>
+                        <li>Día válido: más de 2 horas de live válido</li>
+                        <li>El día empieza a las 11:00 am (hora Colombia)</li>
+                        <li>Revisa "Tareas" para conocer tus objetivos</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Prohibiciones -->
+        <section>
+            <h2 class="section-title">🚫 Prohibiciones Importantes</h2>
+            <div class="warning-box">
+                <h3>⚠️ NUNCA HAGAS ESTO</h3>
+                <ul>
+                    <li>No mostrar menores de edad</li>
+                    <li>No reproducir TV, películas ni usar otro dispositivo durante Live</li>
+                    <li>No ducharse (excepto en zona privada)</li>
+                    <li>No usar juguetes sexuales en zonas públicas</li>
+                    <li>Siempre mostrar el rostro en cámara (no solo cuerpo)</li>
+                    <li>No transmitir desde sitios públicos (parques, calle)</li>
+                    <li>Prohibido fondo desordenado, mala iluminación, cámara negra o sola</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Reglas de Comportamiento -->
+        <section>
+            <h2 class="section-title">🧠 Reglas de Comportamiento</h2>
+            <div class="success-box">
+                <h3>✅ Compromisos Profesionales</h3>
+                <ul>
+                    <li>Asistir a capacitaciones e inducciones</li>
+                    <li>Ser respetuosa con líderes o administradoras</li>
+                    <li>No divulgar información personal o de terceros</li>
+                    <li>No participar en fraudes (implica baneo definitivo)</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Consejos de Éxito -->
+        <section>
+            <h2 class="section-title">🌟 Consejos para Tener Éxito</h2>
+            <div class="features-grid">
+                <div class="feature-card shimmer">
+                    <span class="feature-icon">📸</span>
+                    <h3>Presentación</h3>
+                    <ul>
+                        <li>Usa fotos reales y de calidad</li>
+                        <li>Buena presentación siempre</li>
+                        <li>Maquíllate apropiadamente</li>
+                        <li>Elige un fondo limpio y atractivo</li>
+                    </ul>
+                </div>
+
+                <div class="feature-card shimmer">
+                    <span class="feature-icon">💝</span>
+                    <h3>Relaciones</h3>
+                    <ul>
+                        <li>Crea relaciones a largo plazo</li>
+                        <li>Fideliza usuarios activos
